@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export default function useOnlineStatus() {
+export default function useOnlinestatus() {
   const [isOnline, setIsOnline] = useState<boolean>(navigator.onLine);
 
   useEffect(() => {
