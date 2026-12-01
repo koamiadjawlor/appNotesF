@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import notesService, { type NoteData, type NoteCategory } from "../services/notesService";
+import notesService, { type NoteData} from "../services/notesService";
 
 export function useNotes() {
   const [notes, setNotes] = useState<NoteData[]>([]);
@@ -7,17 +7,31 @@ export function useNotes() {
   const [error, setError] = useState<string>("");
   
   useEffect(() => {
-    setLoading(true);
-    notesService
-      .getAll()
-      .then((data) => {
-        setNotes(data);
-        setLoading(false);
-      })
-      .catch(() => {
-        setError("Impossible de charger les notes.");
-        setLoading(false);
-      });
+    let isMounted = true;
+
+    const fetchNotes = async () => {
+      setLoading(true);
+      try {
+        const data = await notesService.getAll();
+        if (isMounted) {
+          setNotes(data);
+        }
+      } catch (error: any) {
+        if (isMounted) {
+          setError("Impossible de charger les notes."); // ou error.message si besoin
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    fetchNotes();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const addNote = async (note: Omit<NoteData, "id">) => {
