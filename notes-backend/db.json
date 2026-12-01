@@ -1,0 +1,81 @@
+{
+  "notes": [
+    {
+      "id": 1,
+      "content": "HTML is easy",
+      "important": true,
+      "category": "Travail",
+      "completed": false
+    },
+    {
+      "id": 2,
+      "content": "Browser can execute only JavaScript",
+      "important": true,
+      "category": "Travail",
+      "completed": false
+    },
+    {
+      "id": 1791214211999,
+      "content": "React est un framework tres puissant",
+      "important": false,
+      "category": "Travail",
+      "completed": false
+    },
+    {
+      "id": 1791214211990,
+      "content": "i'm the best and i ignore the rest",
+      "important": true,
+      "category": "Personnel",
+      "completed": false
+    },
+    {
+      "id": 1791984733044,
+      "content": "BOnjour la vie",
+      "important": true,
+      "category": "Personnel",
+      "completed": false
+    },
+    {
+      "id": 1792502386072,
+      "content": "bryan le boss",
+      "important": true,
+      "category": "Personnel",
+      "completed": false
+    },
+    {
+      "id": 1792507147918,
+      "content": "Salut la life",
+      "important": true,
+      "category": "Personnel",
+      "completed": false
+    },
+    {
+      "id": 1792507387560,
+      "content": "F*ck Bryan",
+      "important": true,
+      "category": "Personnel",
+      "completed": false
+    },
+    {
+      "id": 1792508749089,
+      "content": "Salut les gens",
+      "important": true,
+      "category": "Ecole",
+      "completed": false
+    },
+    {
+      "id": 1792509167240,
+      "content": "looo",
+      "important": false,
+      "category": "Travail",
+      "completed": false
+    },
+    {
+      "id": 1795536581206,
+      "content": "ddd",
+      "important": false,
+      "category": "PERSONAL",
+      "completed": false
+    }
+  ]
+}
