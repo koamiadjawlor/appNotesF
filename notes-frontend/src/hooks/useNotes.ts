@@ -16,7 +16,7 @@ export function useNotes() {
         if (isMounted) {
           setNotes(data);
         }
-      } catch (error: any) {
+      } catch {
         if (isMounted) {
           setError("Impossible de charger les notes."); // ou error.message si besoin
         }
