@@ -5,6 +5,8 @@ import { useNotes } from "./hooks/useNotes";
 import type { NoteData, NoteCategory } from "./services/notesService";
 import useOnlineStatus from "./hooks/useOnlinestatus";
 
+const CATEGORIES: NoteCategory[] = ["WORK", "SCHOOL", "PERSONAL", "URGENT"];
+
 function App() {
   const {
     notes,
@@ -14,13 +16,12 @@ function App() {
     addNote,
     updateNote,
     deleteNote,
-    setNotes,
   } = useNotes();
 
   const [newNote, setNewNote] = useState("");
   const [showAll, setShowAll] = useState(true);
-  const [selectedCategory, setNewNoteCategory] = useState("PERSONAL");
-  const [categoryFilter, setCategoryFilter] = useState<NoteCategory | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<NoteCategory>("PERSONAL");
+  const [categoryFilter, setCategoryFilter] = useState<NoteCategory | "">("");
   const isOnline = useOnlineStatus();
 
   const handleAddNote = async (event: FormEvent<HTMLFormElement>) => {
@@ -31,14 +32,14 @@ function App() {
       return;
     }
     if (content.length > 100) {
-      setError("La note doit pas dépasser 100 caractères.");
+      setError("La note ne doit pas dépasser 100 caractères.");
       return;
     }
     try {
       await addNote({
         content,
         important: false,
-        category: selectedCategory as NoteData["category"],
+        category: selectedCategory,
         completed: false,
       });
       setNewNote("");
@@ -52,14 +53,18 @@ function App() {
     try {
       await updateNote(note.id, { ...note, important: !note.important });
       setError("");
-    } catch {}
+    } catch {
+      // erreur déjà gérée dans le hook
+    }
   };
 
   const toggleCompleted = async (note: NoteData) => {
     try {
       await updateNote(note.id, { ...note, completed: !note.completed });
       setError("");
-    } catch {}
+    } catch {
+      // erreur déjà gérée dans le hook
+    }
   };
 
   const visibleNotes = notes.filter(
@@ -91,14 +96,20 @@ function App() {
           placeholder="Écrivez votre idée ici..."
         />
 
-        <select id="note-category" value={selectedCategory} onChange={(event) => setNewNoteCategory(event.target.value)}>
-          <option value="">Sélectionner une catégorie</option>
-          <option value="WORK">WORK</option>
-          <option value="SCHOOL">SCHOOL</option>
-          <option value="PERSONAL">PERSONAL</option>
-          <option value="URGENT">URGENT</option>
+        <select
+          id="note-category"
+          value={selectedCategory}
+          onChange={(event) => setSelectedCategory(event.target.value as NoteCategory)}
+        >
+          {CATEGORIES.map((category) => (
+            <option key={category} value={category}>
+              {category}
+            </option>
+          ))}
         </select>
-        <button className="button-primary" type="submit" disabled={newNote.trim().length === 0}>Enregistrer</button>
+        <button className="button-primary" type="submit" disabled={newNote.trim().length === 0}>
+          Enregistrer
+        </button>
         <p className="character-count">{newNote.length}/100</p>
       </form>
 
@@ -118,20 +129,23 @@ function App() {
             aria-pressed={!showAll}
           >
             {showAll ? "Voir les importantes" : "Voir toutes les notes"}
-
           </button>
           <label className="category-filter">
             <span>Catégorie :</span>
-            <select value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value as NoteCategory | null)}>
+            <select
+              value={categoryFilter}
+              onChange={(event) => setCategoryFilter(event.target.value as NoteCategory | "")}
+            >
               <option value="">Toutes</option>
-              <option value="WORK">WORK</option>
-              <option value="SCHOOL">SCHOOL</option>
-              <option value="PERSONAL">PERSONAL</option>
-              <option value="URGENT">URGENT</option>
+              {CATEGORIES.map((category) => (
+                <option key={category} value={category}>
+                  {category}
+                </option>
+              ))}
             </select>
           </label>
         </div>
-        
+
         {visibleNotes.length > 0 ? (
           <ul className="notes-list">
             {visibleNotes.map((note) => (
