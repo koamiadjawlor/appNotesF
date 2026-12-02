@@ -1,0 +1,35 @@
+version: '3.8'
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: notes-backend/Dockerfile
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./notes-backend:/app
+      - notes-backend-node-modules:/app/node_modules
+    environment:
+      - NODE_ENV=development
+    restart: unless-stopped
+    command: npm run dev
+
+  frontend:
+    build:
+      context: .
+      dockerfile: notes-frontend/Dockerfile
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    volumes:
+      - ./notes-frontend:/app
+      - notes-frontend-node-modules:/app/node_modules
+    environment:
+      - NODE_ENV=development
+    restart: unless-stopped
+    command: npm run dev -- --host
+
+volumes:
+  notes-backend-node-modules:
+  notes-frontend-node-modules:
